@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bond Event - Forgot Password</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6e48aa, #9d50bb);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        nav li {
+            margin: 0 20px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #6e48aa;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            background-color: #6e48aa;
+            color: white;
+        }
+        
+        .forgot-password-container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 40px;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            color: white;
+            text-align: center;
+        }
+        
+        .forgot-password-container h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .forgot-password-container p {
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 25px;
+            background: #9d50bb;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            background: #7d3a9b;
+            transform: translateY(-2px);
+        }
+        
+        .back-to-login {
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .back-to-login a {
+            color: #ff6f61;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .back-to-login a:hover {
+            text-decoration: underline;
+        }
+        
+        .success-message {
+            display: none;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+        }
+        
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Bond Event</div>
+        <div class="tagline">Creating Unforgettable Experiences</div>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="picture.html">Pictures</a></li>
+            <li><a href="#">Cart</a></li>
+            <li><a href="about us.html">About Us</a></li>
+            <li><a href="#" id="login-link">Login/Sign Up</a></li>
+        </ul>
+    </nav>
+    
+    <div class="forgot-password-container">
+        <h1>Forgot Your Password?</h1>
+        <p>Enter your email address below and we'll send you a link to reset your password.</p>
+        
+        <form id="forgotPasswordForm">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your registered email" required>
+            </div>
+            
+            <button type="submit" class="submit-btn">Send Reset Link</button>
+            
+            <div class="success-message" id="successMessage">
+                <p>Password reset link has been sent to your email!</p>
+            </div>
+        </form>
+        
+        <div class="back-to-login">
+            Remember your password? <a href="#" id="login-link-2">Back to login</a>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2023 Bond Event Management. All rights reserved.</p>
+        <p>Contact us: pbl.event.management69@gmail.com | +91 9022002122</p>
+    </footer>
+
+    <script>
+        // Handle form submission
+        document.getElementById('forgotPasswordForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show success message
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // Clear the form
+            this.reset();
+            
+            // Hide the success message after 5 seconds
+            setTimeout(function() {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 5000);
+        });
+        
+        // Link to login modal
+        document.getElementById('login-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            // In a real implementation, this would open your login modal
+            window.location.href = 'login.html';
+        });
+        
+        document.getElementById('login-link-2').addEventListener('click', function(e) {
+            e.preventDefault();
+            // In a real implementation, this would open your login modal
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Gallery | EventPro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+          <!--  background-color: #f9f9f9; -->
+		   background: linear-gradient(135deg, #6e48aa, #9d50bb);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+        }
+        
+        .gallery-header h1 {
+		    background-color: #9d50bb;
+            font-size: 2.5rem;
+            color:white;
+            margin-bottom: 15px;
+        }
+        
+        .gallery-header p {
+		background-color: #9d50bb;
+            font-size: 1.1rem;
+            color:white;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Filter Controls */
+        .gallery-controls {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: #3498db;
+            color: #fff;
+            border-color: #3498db;
+        }
+        
+        /* Search Box */
+        .search-box {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .search-box input {
+            padding: 10px 15px;
+            width: 300px;
+            border: 1px solid #ddd;
+            border-radius: 30px 0 0 30px;
+            outline: none;
+        }
+        
+        .search-box button {
+            padding: 10px 20px;
+            background: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+        }
+        
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            height: 250px;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .item-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: #fff;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover .item-info {
+            transform: translateY(0);
+        }
+        
+        .item-info h3 {
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+        
+        .item-info p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .event-date {
+            display: flex;
+            align-items: center;
+            margin-top: 8px;
+        }
+        
+        .event-date i {
+            margin-right: 5px;
+        }
+        
+        /* Lightbox Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            overflow: auto;
+        }
+        
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 90%;
+            margin-top: 50px;
+        }
+        
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .pagination a {
+            color: #333;
+            padding: 8px 16px;
+            text-decoration: none;
+            border: 1px solid #ddd;
+            margin: 0 4px;
+            border-radius: 4px;
+        }
+        
+        .pagination a.active {
+            background-color: #3498db;
+            color: white;
+            border: 1px solid #3498db;
+        }
+        
+        .pagination a:hover:not(.active) {
+            background-color: #ddd;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .gallery-header h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-btn {
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="gallery-header">
+            <h1>Our Event Gallery</h1>
+            <p>Relive the memorable moments from our past events. Browse through photos from conferences, weddings, corporate parties, and more.</p>
+        </header>
+        
+       
+        
+        <div class="gallery-controls">
+            <button class="filter-btn active" data-filter="all">All Events</button>
+            <button class="filter-btn" data-filter="wedding">Weddings</button>
+            <button class="filter-btn" data-filter="corporate">Corporate</button>
+            <button class="filter-btn" data-filter="conference">Conferences</button>
+            <button class="filter-btn" data-filter="birthday">Birthdays</button>
+            <button class="filter-btn" data-filter="concert">Concerts</button>
+        </div>
+        
+        <div class="gallery-grid">
+            <!-- Wedding Event -->
+            <div class="gallery-item" data-category="wedding">
+                <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Wedding Event">
+               
+            </div>
+            
+            <!-- Corporate Event -->
+            <div class="gallery-item" data-category="corporate">
+                <img src="https://images.unsplash.com/photo-1431540015161-0bf868a2d407?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Corporate Event">
+            </div>
+            
+			
+			 <div class="gallery-item" data-category="corporate">
+                <img src="https://3.imimg.com/data3/MA/YD/MY-13257561/corporate-gifting-corporate-events-500x500.jpg">
+            </div>
+            
+			 <div class="gallery-item" data-category="corporate">
+                <img src="https://www.chennaiconventioncentre.com/wp-content/uploads/2019/02/chennaiCC-820x410.jpg">
+            </div>
+            
+			 <div class="gallery-item" data-category="corporate">
+                <img src="https://varioproductions.com/wp-content/uploads/2018/08/ballroom-corp_resized.jpg">
+            </div>
+            
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+            <!-- Conference Event -->
+            <div class="gallery-item" data-category="conference">
+                <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Conference Event">
+                
+            </div>
+			
+			
+           
+            <!-- Birthday Event -->
+            <div class="gallery-item" data-category="birthday">
+                <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Birthday Event">
+                
+            </div>
+            
+			 <div class="gallery-item" data-category="birthday">
+                <img src="https://indiaflorist247.com/cdn/shop/products/Birthday-Decoration-Service---Any-Number---Birthday-balloon-decoration---1st_-2nd_-16th_-21st_-30th_-60th-Indiaflorist247-1661938323.jpg">
+                
+            </div>
+			
+		 <div class="gallery-item" data-category="birthday">
+                <img src="https://rukminim2.flixcart.com/image/850/1000/xif0q/balloon/f/k/9/7-1-happy-birthday-decoration-items-birthday-wall-decoration-set-original-imagrq9xcnwe3ezg.jpeg?q=20&crop=false">
+                
+            </div>
+			<div class="gallery-item" data-category="birthday">
+                <img src="https://images.meesho.com/images/products/106142967/fqpnh_512.webp">
+                
+            </div>
+			
+			
+			
+            <!-- Concert Event -->
+            <div class="gallery-item" data-category="concert">
+                <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Concert Event">  
+            </div>
+            
+			<div class="gallery-item" data-category="concert">
+                <img src="https://static.vecteezy.com/system/resources/thumbnails/027/104/127/small_2x/cheering-crowd-illuminated-by-vibrant-stage-lights-at-concert-photo.jpg">  
+            </div>
+            
+			<div class="gallery-item" data-category="concert">
+                <img src="https://media.istockphoto.com/id/1806011581/photo/overjoyed-happy-young-people-dancing-jumping-and-singing-during-concert-of-favorite-group.jpg?s=612x612&w=0&k=20&c=cMFdhX403-yKneupEN-VWSfFdy6UWf1H0zqo6QBChP4=">  
+            </div>
+            
+			
+			
+            <!-- Wedding Event -->
+            <div class="gallery-item" data-category="wedding">
+             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRerj29S6KX7I3cC4eXcgW1liuPe1rIi5ElhYHX49fuOqxLfz8_vf-pwQHfDkaBmN41Kh4&usqp=CAU" alt="Wedding Event">  
+            </div>
+            <div class="gallery-item" data-category="wedding">
+                <img src="https://www.grandweddings.co.in/wp-content/uploads/2020/01/Top-Wedding-Event-Management-Companies-in-Hyderabad.jpg">
+            </div>
+		
+			<div class="gallery-item" data-category="wedding">
+                <img src="https://varalakshmievents.com/wp-content/uploads/2024/09/2151193771.jpg">
+            </div>
+			
+			<div class="gallery-item" data-category="wedding">
+                <img src="https://png.pngtree.com/thumb_back/fh260/background/20240704/pngtree-new-event-management-outdoor-background-image_15957681.jpg">
+            </div>
+			
+			
+			
+            <!-- Corporate Event -->
+            <div class="gallery-item" data-category="corporate">
+               <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Corporate Event">  
+ 			    </div>
+            
+            <!-- Conference Event -->
+            <div class="gallery-item" data-category="conference">
+                <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Conference Event">
+				</div>
+             <div class="gallery-item" data-category="conference">   
+         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqWOZYodg15yjZAgCqQmvwsyyLcDNHsn0LOSLSTDn0cCIvakhem7f6AuFD4kQdo44mAz4&usqp=CAU">
+           
+			
+        </div>
+        
+   <!--     <div class="pagination">
+            <a href="#">&laquo;</a>
+            <a href="#" class="active">1</a>
+            <a href="#">2</a>
+            <a href="#">3</a>
+            <a href="#">4</a>
+            <a href="#">5</a>
+            <a href="#">&raquo;</a>
+        </div>  -->
+    </div>
+    
+    <!-- Lightbox Modal -->
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+    
+    <script>
+        // Filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    // Filter items
+                    galleryItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Lightbox functionality
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const closeBtn = document.querySelector('.close');
+            
+            galleryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const imgSrc = this.querySelector('img').src;
+                    modal.style.display = 'block';
+                    modalImg.src = imgSrc;
+                });
+            });
+            
+            closeBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+            
+            window.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+            
+            // Search functionality
+            const searchInput = document.querySelector('.search-box input');
+            const searchButton = document.querySelector('.search-box button');
+            
+            searchButton.addEventListener('click', performSearch);
+            searchInput.addEventListener('keyup', function(event) {
+                if (event.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            function performSearch() {
+                const searchTerm = searchInput.value.toLowerCase();
+                
+                galleryItems.forEach(item => {
+                    const title = item.querySelector('h3').textContent.toLowerCase();
+                    const description = item.querySelector('p').textContent.toLowerCase();
+                    
+                    if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

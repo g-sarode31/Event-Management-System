@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bond Event - Premier Event Management</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6e48aa, #9d50bb);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        nav li {
+            margin: 0 20px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #6e48aa;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            background-color: #6e48aa;
+            color: white;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .events-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .events-table th, .events-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .events-table th {
+            background-color: #6e48aa;
+            color: white;
+        }
+        
+        .events-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .events-table tr:hover {
+            background-color: #e9d8fd;
+        }
+        
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+        
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1511578314322-379afb476865');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #6e48aa;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: #9d50bb;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Login/Signup Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.7);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            margin: 10% auto;
+            padding: 40px;
+            border-radius: 15px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            color: white;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: #ff6f61;
+        }
+
+        .modal h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .modal input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .modal input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .modal button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 25px;
+            background: #9d50bb;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .modal button:hover {
+            background: #ff4a3d;
+        }
+
+        .modal p {
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .modal a {
+            color: #ff6f61;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .modal a:hover {
+            text-decoration: underline;
+        }
+
+        .modal .logo {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #ff6f61;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Hide the forms initially */
+        #signup-form, #login-form {
+            display: none;
+        }
+
+        /* Show the active form */
+        .active-form {
+            display: block !important;
+        }
+		
+		 /* Testimonials */
+        .testimonials {
+            margin-top: 50px;
+        }
+
+        .testimonial-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .testimonial {
+            min-width: 300px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            scroll-snap-align: start;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 10px;
+        }
+		
+		 .btn {
+            display: inline-block;
+            background-color: #6e48aa;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn:hover {
+            background-color: #9d50bb;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		/* Event Counter */
+        .counter-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .counter {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #6e48aa;
+        }
+
+        .counter-label {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: none;
+            width: 40px;
+            height: 40px;
+            margin: 20px auto;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #6e48aa;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+		
+		
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Bond Event</div>
+        <div class="tagline">Creating Unforgettable Experiences</div>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="home.html" class="active">Home</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="services.html">Services</a></li>
+			<li><a href="rental_cars11.html">Rental Services </a></li>
+            <li><a href="picture.html">Gallery</a></li>          
+            <li><a href="about us.html">About Us</a></li>
+            <li><a href="#" id="login-link">Login/Sign Up</a></li>
+        </ul>
+    </nav>
+    
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Your Vision, Our Expertise</h1>
+            <p>From intimate gatherings to grand celebrations, we bring your events to life</p>
+         <button class="btn" id="explore-btn" onclick="services.html" >Explore Our Services</button>
+	   <!--    <a href="services.html" class="btn" >Explore Our Services</a>   -->
+			 <button class="btn" id="quick-book-btn" onclick="book_event.html">Quick Book an Event</button>
+        </div>
+    </div>
+    
+	
+	  <div class="container">
+        <!-- Event Counter -->
+        <div class="counter-container">
+            <div>
+                <div class="counter" id="events-counter">120</div>
+                <div class="counter-label">Events Organized</div>
+            </div>
+            <div>
+                <div class="counter" id="clients-counter">110</div>
+                <div class="counter-label">Happy Clients</div>
+            </div>
+            <div>
+                <div class="counter" id="years-counter">3</div>
+                <div class="counter-label">Years Experience</div>
+            </div>
+        </div>
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+    <div class="container">
+        <h2>Our Event Categories</h2>
+        <p>Browse through our comprehensive event management services:</p>
+        
+        <table class="events-table">
+            <thead>
+                <tr>
+                    <th>Environment</th>
+                    <th>Stage</th>
+                    <th>Corporate</th>
+                    <th>Birthdays</th>
+                    <th>Concert</th>
+                    <th>Anniversary</th>
+                    <th>Parties</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Indoor</td>
+                    <td>Small (50-100 people)</td>
+                    <td>Product Launches</td>
+                    <td>Kids</td>
+                    <td>Local Bands</td>
+                    <td>Silver (25 years)</td>
+                    <td>Cocktail</td>
+                </tr>
+                <tr>
+                    <td>Outdoor</td>
+                    <td>Medium (100-300 people)</td>
+                    <td>Conferences</td>
+                    <td>Teen</td>
+                    <td>National Artists</td>
+                    <td>Golden (50 years)</td>
+                    <td>Themed</td>
+                </tr>
+                <tr>
+                    <td>Hybrid</td>
+                    <td>Large (300-1000 people)</td>
+                    <td>Seminars</td>
+                    <td>Adult</td>
+                    <td>International Stars</td>
+                    <td>Diamond (60 years)</td>
+                    <td>Graduation</td>
+                </tr>
+                <tr>
+                    <td>Destination</td>
+                    <td>X-Large (1000+ people)</td>
+                    <td>Team Building</td>
+                    <td>Milestone</td>
+                    <td>Music Festivals</td>
+                    <td>Work Anniversary</td>
+                    <td>Holiday</td>
+                </tr>
+            </tbody>
+        </table>
+		
+		 <div class="testimonials">
+            <h2>What Our Clients Say</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial">
+                    <p>"Bond Event made our wedding absolutely magical. Every detail was perfect!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Sarah J.">
+                        <div>
+                            <strong>Sarah J.</strong>
+                            <div>Wedding Client</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p>"The team handled our corporate conference flawlessly. Professional from start to finish."</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Michael T.">
+                        <div>
+                            <strong>Michael T.</strong>
+                            <div>Corporate Client</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p>"My daughter's birthday party was a huge success thanks to Bond Event. The kids loved it!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Priya K.">
+                        <div>
+                            <strong>Priya K.</strong>
+                            <div>Birthday Client</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+		
+		
+		
+		
+		
+		
+		
+		
+    </div>
+    
+    <footer>
+        <p>&copy; 2023 Bond Event Management. All rights reserved.</p>
+        <p>Contact us: pbl.event.management69@gmail.com  | +91 9022002122</p>
+    </footer>
+
+    <!-- Login/Signup Module -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="logo">Bond Event</div>
+
+            <!-- Login Form -->
+            <div id="login-form" class="active-form">
+                <h1>Welcome Back!</h1>
+                <form>
+                    <input type="email" placeholder="Email" required>
+                    <input type="password" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </form>
+                <p>Don't have an account? <a href="#" onclick="showSignup()">Sign Up</a></p>
+                <p><a href="#">Forgot Password?</a></p>
+            </div>
+
+            <!-- Sign Up Form -->
+            <div id="signup-form">
+                <h1>Sign Up</h1>
+                <form>
+                    <input type="email" placeholder="Enter Email" required>
+                    <input type="password" placeholder="Password" required>
+                    <input type="password" placeholder="Confirm Password" required>
+                    <input type="text" placeholder="Enter OTP" required>
+                    <button type="submit">Sign Up</button>
+                </form>
+                <p>Have an account? <a href="#" onclick="showLogin()">Login</a></p>
+                <p><a href="#"onclick="forgot_password.html">Forgot Password?</a></p>
+            </div>
+        </div>
+    </div>
+
+<script>
+ // DOM Elements
+        const modal = document.getElementById("loginModal");
+        const loginLink = document.getElementById("login-link");
+        const closeBtn = document.querySelector(".close-btn");
+        const exploreBtn = document.getElementById("explore-btn");
+        const quickBookBtn = document.getElementById("quick-book-btn");
+        const bookingForm = document.getElementById("booking-form");
+        const eventBookingForm = document.getElementById("event-booking");
+        const notification = document.getElementById("notification");
+        const navLinks = document.querySelectorAll(".nav-link");
+        const sections = {
+            home: document.getElementById("home-section"),
+            events: document.querySelector(".events-table").parentElement,
+            gallery: document.getElementById("gallery-section"),
+            services: document.querySelector(".testimonials"),
+            about: document.querySelector("footer")
+        };
+        const counters = {
+            events: document.getElementById("events-counter"),
+            clients: document.getElementById("clients-counter"),
+            years: document.getElementById("years-counter")
+        };
+        const spinners = {
+            booking: document.getElementById("booking-spinner"),
+            login: document.getElementById("login-spinner"),
+            signup: document.getElementById("signup-spinner")
+        };
+
+        // When the user clicks the login link, open the modal 
+        loginLink.onclick = function(e) {
+            e.preventDefault();
+            modal.style.display = "block";
+        }
+
+        // When the user clicks on (x), close the modal
+        closeBtn.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        // When the user clicks anywhere outside of the modal, close it
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        // Function to show the Sign Up form
+        function showSignup() {
+            document.getElementById('signup-form').classList.add('active-form');
+            document.getElementById('login-form').classList.remove('active-form');
+        }
+
+        // Function to show the Login form
+        function showLogin() {
+            document.getElementById('login-form').classList.add('active-form');
+            document.getElementById('signup-form').classList.remove('active-form');
+        }
+
+        // Explore Services Button
+        exploreBtn.addEventListener('click', function() {
+            document.querySelector('.testimonials').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        });
+
+        // Quick Book Button
+        quickBookBtn.addEventListener('click', function() {
+            bookingForm.style.display = "block";
+            bookingForm.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Event Booking Form Submission
+        eventBookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            spinners.booking.style.display = "block";
+            
+            // Simulate API call
+            setTimeout(function() {
+                spinners.booking.style.display = "none";
+                notification.style.display = "block";
+                eventBookingForm.reset();
+                bookingForm.style.display = "none";
+                
+                // Hide notification after 3 seconds
+                setTimeout(function() {
+                    notification.style.display = "none";
+                }, 3000);
+            }, 1500);
+        });
+
+        // Navigation Links
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = this.getAttribute('data-section');
+                
+                // Update active nav link
+                navLinks.forEach(navLink => navLink.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Hide all sections
+                Object.values(sections).forEach(sec => {
+                    if (sec.style) sec.style.display = "none";
+                });
+                
+                // Show selected section
+                if (sections[section]) {
+                    sections[section].style.display = "block";
+                    sections[section].scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Login Form Submission
+        document.getElementById('login-form-submit').addEventListener('submit', function(e) {
+            e.preventDefault();
+            spinners.login.style.display = "block";
+            
+            // Simulate login
+            setTimeout(function() {
+                spinners.login.style.display = "none";
+                showNotification("Login successful! Redirecting...");
+                modal.style.display = "none";
+            }, 1500);
+        });
+
+        // Signup Form Submission
+        document.getElementById('signup-form-submit').addEventListener('submit', function(e) {
+            e.preventDefault();
+            spinners.signup.style.display = "block";
+            
+            // Simulate signup
+            setTimeout(function() {
+                spinners.signup.style.display = "none";
+                showNotification("Account created successfully!");
+                showLogin();
+            }, 1500);
+        });
+
+        // Forgot Password
+        document.getElementById('forgot-password').addEventListener('click', function(e) {
+            e.preventDefault();
+            showNotification("Password reset link sent to your email!");
+        });
+
+        // Counter Animation
+        function animateCounter(element, target) {
+            let count = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                count += increment;
+                if (count >= target) {
+                    count = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(count).toLocaleString();
+            }, 20);
+        }
+
+        // Initialize counters when page loads
+        window.addEventListener('load', function() {
+            animateCounter(counters.events, 1247);
+            animateCounter(counters.clients, 893);
+            animateCounter(counters.years, 12);
+        });
+
+        // Show notification function
+        function showNotification(message) {
+            notification.textContent = message;
+            notification.style.display = "block";
+            
+            setTimeout(function() {
+                notification.style.display = "none";
+            }, 3000);
+        }
+
+        // Table row click event
+        document.querySelectorAll('.events-table tbody tr').forEach(row => {
+            row.addEventListener('click', function() {
+                const cells = this.cells;
+                const eventType = cells[2].textContent || cells[3].textContent || cells[4].textContent;
+                showNotification(`Interested in ${eventType}? Click "Quick Book" to get started!`);
+            });
+        });
+		</script>
+		
+
+
+
+
+  
+
+
+
+
+
+</body>
+</html>

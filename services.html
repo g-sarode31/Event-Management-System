@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - Bond Event Management</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6e48aa, #9d50bb);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        nav li {
+            margin: 0 20px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #6e48aa;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover {
+            background-color: #6e48aa;
+            color: white;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .services-intro {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .services-intro h1 {
+            font-size: 2.5rem;
+            color: #6e48aa;
+            margin-bottom: 20px;
+        }
+        
+        .services-intro p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .service-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .service-card:hover .service-img img {
+            transform: scale(1.1);
+        }
+        
+        .service-content {
+            padding: 25px;
+        }
+        
+        .service-content h3 {
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #6e48aa;
+        }
+        
+        .service-content p {
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .service-features {
+            margin-bottom: 20px;
+        }
+        
+        .service-features li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .service-features li:before {
+            content: "✓";
+            color: #6e48aa;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #6e48aa;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: #9d50bb;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .pricing {
+            font-weight: bold;
+            color: #6e48aa;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+
+        /* Modal styles (same as index.html) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.7);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            margin: 10% auto;
+            padding: 40px;
+            border-radius: 15px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            color: white;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: #ff6f61;
+        }
+
+        .modal h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .modal input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .modal input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .modal button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 25px;
+            background: #9d50bb;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .modal button:hover {
+            background: #ff4a3d;
+        }
+
+        .modal p {
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .modal a {
+            color: #ff6f61;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .modal a:hover {
+            text-decoration: underline;
+        }
+
+        .modal .logo {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #ff6f61;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        #signup-form, #login-form {
+            display: none;
+        }
+
+        .active-form {
+            display: block !important;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Bond Event</div>
+        <div class="tagline">Creating Unforgettable Experiences</div>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="services.html" class="active">Services</a></li>
+			<li><a href="rental.html">Rental Cars </a></li>
+            <li><a href="picture.html">Gallery</a></li>
+			
+            <li><a href="about us.html">About Us</a></li>
+            <li><a href="#" id="login-link">Login/Sign Up</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <div class="services-intro">
+            <h1>Our Comprehensive Event Services</h1>
+            <p>At Bond Event, we offer end-to-end event management solutions tailored to your unique needs. From concept to execution, our team of experts handles every detail to ensure your event is flawless and memorable.</p>
+        </div>
+        
+        <div class="services-grid">
+            <!-- Wedding Planning Service -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf" alt="Wedding Planning">
+                </div>
+                <div class="service-content">
+                    <h3>Wedding Planning</h3>
+                    <p>Create your dream wedding with our comprehensive planning services that cover every detail from venue selection to the perfect send-off.</p>
+                    <div class="service-features">
+                        <ul>
+                            <li>Venue selection & decoration</li>
+                            <li>Catering coordination</li>
+                            <li>Photography & videography</li>
+                            <li>Entertainment planning</li>
+                            <li>Full event coordination</li>
+                        </ul>
+                    </div>
+                    <div class="pricing">Starting from ₹1,50,000</div>
+                    <a href="#" class="btn">Enquire Now</a>
+                </div>
+            </div>
+            
+            <!-- Corporate Events Service -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1431540015161-0bf868a2d407" alt="Corporate Events">
+                </div>
+                <div class="service-content">
+                    <h3>Corporate Events</h3>
+                    <p>Professional event solutions for businesses, including conferences, product launches, and team-building activities.</p>
+                    <div class="service-features">
+                        <ul>
+                            <li>Conference planning</li>
+                            <li>Product launches</li>
+                            <li>Team building activities</li>
+                            <li>AV & technical support</li>
+                            <li>Branding & marketing</li>
+                        </ul>
+                    </div>
+                    <div class="pricing">Starting from ₹75,000</div>
+                    <a href="#" class="btn">Enquire Now</a>
+                </div>
+            </div>
+            
+            <!-- Birthday Celebrations Service -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176" alt="Birthday Celebrations">
+                </div>
+                <div class="service-content">
+                    <h3>Birthday Celebrations</h3>
+                    <p>Make birthdays extra special with our themed parties and personalized celebration planning services.</p>
+                    <div class="service-features">
+                        <ul>
+                            <li>Themed decorations</li>
+                            <li>Entertainment options</li>
+                            <li>Cake & catering</li>
+                            <li>Photography services</li>
+                            <li>Customized invitations</li>
+                        </ul>
+                    </div>
+                    <div class="pricing">Starting from ₹25,000</div>
+                    <a href="#" class="btn">Enquire Now</a>
+                </div>
+            </div>
+            
+            <!-- Concert Production Service -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3" alt="Concert Production">
+                </div>
+                <div class="service-content">
+                    <h3>Concert Production</h3>
+                    <p>Full-service concert production from small intimate performances to large-scale music festivals.</p>
+                    <div class="service-features">
+                        <ul>
+                            <li>Artist booking & management</li>
+                            <li>Stage design & production</li>
+                            <li>Sound & lighting systems</li>
+                            <li>Crowd management</li>
+                            <li>Sponsorship coordination</li>
+                        </ul>
+                    </div>
+                    <div class="pricing">Custom pricing</div>
+                    <a href="#" class="btn">Enquire Now</a>
+                </div>
+            </div>
+            
+            <!-- Anniversary Parties Service -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed" alt="Anniversary Parties">
+                </div>
+                <div class="service-content">
+                    <h3>Anniversary Parties</h3>
+                    <p>Celebrate milestones in style with our elegant anniversary party planning services.</p>
+                    <div class="service-features">
+                        <ul>
+                            <li>Venue selection</li>
+                            <li>Theme development</li>
+                            <li>Catering coordination</li>
+                            <li>Entertainment booking</li>
+                            <li>Memory displays</li>
+                        </ul>
+                    </div>
+                    <div class="pricing">Starting from ₹50,000</div>
+                    <a href="#" class="btn">Enquire Now</a>
+                </div>
+            </div>
+            
+            <!-- Virtual Events Service -->
+            <div class="service-card">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1581092921461-39b2f2b8e151" alt="Virtual Events">
+                </div>
+                <div class="service-content">
+                    <h3>Virtual Events</h3>
+                    <p>Professional virtual event production for conferences, webinars, and hybrid events with engaging digital experiences.</p>
+                    <div class="service-features">
+                        <ul>
+                            <li>Platform selection</li>
+                            <li>Technical production</li>
+                            <li>Interactive features</li>
+                            <li>Virtual networking</li>
+                            <li>Analytics & reporting</li>
+                        </ul>
+                    </div>
+                    <div class="pricing">Starting from ₹35,000</div>
+                    <a href="#" class="btn">Enquire Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2023 Bond Event Management. All rights reserved.</p>
+        <p>Contact us: pbl.event.management69@gmail.com  | +91 9022002122</p>
+    </footer>
+
+    <!-- Login/Signup Module -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="logo">Bond Event</div>
+
+            <!-- Login Form -->
+            <div id="login-form" class="active-form">
+                <h1>Welcome Back!</h1>
+                <form>
+                    <input type="email" placeholder="Email" required>
+                    <input type="password" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </form>
+                <p>Don't have an account? <a href="#" onclick="showSignup()">Sign Up</a></p>
+                <p><a href="#">Forgot Password?</a></p>
+            </div>
+
+            <!-- Sign Up Form -->
+            <div id="signup-form">
+                <h1>Sign Up</h1>
+                <form>
+                    <input type="email" placeholder="Enter Email" required>
+                    <input type="password" placeholder="Password" required>
+                    <input type="password" placeholder="Confirm Password" required>
+                    <input type="text" placeholder="Enter OTP" required>
+                    <button type="submit">Sign Up</button>
+                </form>
+                <p>Have an account? <a href="#" onclick="showLogin()">Login</a></p>
+                <p><a href="#">Forgot Password?</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get the modal
+        const modal = document.getElementById("loginModal");
+        const loginLink = document.getElementById("login-link");
+        const closeBtn = document.querySelector(".close-btn");
+
+        // When the user clicks the login link, open the modal 
+        loginLink.onclick = function() {
+            modal.style.display = "block";
+        }
+
+        // When the user clicks on (x), close the modal
+        closeBtn.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        // When the user clicks anywhere outside of the modal, close it
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        // Function to show the Sign Up form
+        function showSignup() {
+            document.getElementById('signup-form').classList.add('active-form');
+            document.getElementById('login-form').classList.remove('active-form');
+        }
+
+        // Function to show the Login form
+        function showLogin() {
+            document.getElementById('login-form').classList.add('active-form');
+            document.getElementById('signup-form').classList.remove('active-form');
+        }
+    </script>
+</body>
+</html>

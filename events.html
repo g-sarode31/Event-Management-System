@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - Bond Event Management</title>
+    <style>
+        /* Add these styles to your existing CSS */
+        
+        .events-header {
+            background: linear-gradient(135deg, #8f20b9 );
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .events-header h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .events-header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .events-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .filter-section {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .filter-group {
+            margin-bottom: 15px;
+        }
+        
+        .filter-group h3 {
+            margin-bottom: 10px;
+            color: #6e48aa;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            padding: 8px 15px;
+            background-color: #f0f0f0;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: #6e48aa;
+            color: white;
+        }
+        
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .event-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .event-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .event-details {
+            padding: 20px;
+        }
+        
+        .event-category {
+            display: inline-block;
+            background-color: #e9d8fd;
+            color: #6e48aa;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .event-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .event-date {
+            display: flex;
+            align-items: center;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .event-date i {
+            margin-right: 8px;
+            color: #6e48aa;
+        }
+        
+        .event-location {
+            display: flex;
+            align-items: center;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .event-location i {
+            margin-right: 8px;
+            color: #6e48aa;
+        }
+        
+        .event-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #6e48aa;
+            margin-bottom: 15px;
+        }
+        
+        .event-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .details-btn, .book-btn {
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .details-btn {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+        
+        .book-btn {
+            background-color: #6e48aa;
+            color: white;
+        }
+        
+        .details-btn:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .book-btn:hover {
+            background-color: #9d50bb;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .page-btn {
+            padding: 8px 15px;
+            margin: 0 5px;
+            background-color: #f0f0f0;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .page-btn:hover, .page-btn.active {
+            background-color: #6e48aa;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-options {
+                flex-direction: column;
+            }
+            
+            .filter-btn {
+                width: 100%;
+            }
+        }
+    </style>
+    <!-- Include Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  
+  
+    <div class="events-header">
+        <h1>Upcoming Events</h1>
+        <p>Discover and book tickets for our exciting upcoming events. From corporate gatherings to music festivals, we have something for everyone.</p>
+    </div>
+    
+    <div class="events-container">
+        <div class="filter-section">
+            <h2>Filter Events</h2>
+            
+            <div class="filter-group">
+                <h3>Event Type</h3>
+                <div class="filter-options">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">Corporate</button>
+                    <button class="filter-btn">Concerts</button>
+                    <button class="filter-btn">Birthdays</button>
+                    <button class="filter-btn">Weddings</button>
+                    <button class="filter-btn">Parties</button>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <h3>Date</h3>
+                <div class="filter-options">
+                    <button class="filter-btn active">All Dates</button>
+                    <button class="filter-btn">This Week</button>
+                    <button class="filter-btn">This Month</button>
+                    <button class="filter-btn">Next 3 Months</button>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <h3>Location</h3>
+                <div class="filter-options">
+                    <button class="filter-btn active">All Locations</button>
+                    <button class="filter-btn">Pune</button>
+                    <button class="filter-btn">Chh.Sambhaji Nagar</button>
+                    <button class="filter-btn">Mumbai</button>
+                    <button class="filter-btn">Hyderabad </button>
+                    <button class="filter-btn">Banglore</button>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <h3>Price Range</h3>
+                <div class="filter-options">
+                    <button class="filter-btn active">Any Price</button>
+                    <button class="filter-btn">Free</button>
+                    <button class="filter-btn">Under ₹5000</button>
+                    <button class="filter-btn">₹5000 - ₹10000</button>
+                    <button class="filter-btn">₹10000 -  ₹50000</button>
+					<button class="filter-btn">₹50000 -  ₹100000</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="events-grid">
+            <!-- Event Card 1 -->
+            <div class="event-card">
+                <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30" alt="Music Festival" class="event-image">
+                <div class="event-details">
+                    <span class="event-category">Concert</span>
+                    <h3 class="event-title">Summer Beats Music Festival</h3>
+                    <div class="event-date">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>June 15-17, 2023</span>
+                    </div>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Central Park, Pune</span>
+                    </div>
+                    <div class="event-price">₹29900 - ₹45000</div>
+                    <div class="event-actions">
+                        <button class="details-btn">Details</button>
+						
+                        <button class="book-btn" onclick="window.location.href = 'book_event.html';">Book Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Event Card 2 -->
+            <div class="event-card">
+                <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce" alt="Corporate Event" class="event-image">
+                <div class="event-details">
+                    <span class="event-category">Corporate</span>
+                    <h3 class="event-title">Tech Innovators Summit</h3>
+                    <div class="event-date">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>July 5, 2023</span>
+                    </div>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Convention Center,Hyderabad</span>
+                    </div>
+                    <div class="event-price">₹19900 - ₹49900</div>
+                    <div class="event-actions">
+                        <button class="details-btn">Details</button>
+                        <button class="book-btn" onclick="window.location.href = 'book_event.html';">Book Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Event Card 3 -->
+            <div class="event-card">
+                <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf" alt="Birthday Party" class="event-image">
+                <div class="event-details">
+                    <span class="event-category">Birthday</span>
+                    <h3 class="event-title">Princess Themed Birthday</h3>
+                    <div class="event-date">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>August 12, 2023</span>
+                    </div>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Bond Event Venue, Miami</span>
+                    </div>
+                    <div class="event-price">₹12000 - ₹25000</div>
+                    <div class="event-actions">
+                        <button class="details-btn">Details</button>
+                        <button class="book-btn" onclick="window.location.href = 'book_event.html';">Book Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Event Card 4 -->
+            <div class="event-card">
+                <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8" alt="Wedding" class="event-image">
+                <div class="event-details">
+                    <span class="event-category">Wedding</span>
+                    <h3 class="event-title">Elegant Garden Wedding</h3>
+                    <div class="event-date">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>September 3, 2023</span>
+                    </div>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Rosewood Estate, Los Angeles</span>
+                    </div>
+                    <div class="event-price">Custom Quote</div>
+                    <div class="event-actions">
+                        <button class="details-btn">Details</button>
+                        <button class="book-btn" onclick="window.location.href = 'book_event.html';">Book Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Event Card 5 -->
+            <div class="event-card">
+                <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6" alt="Conference" class="event-image">
+                <div class="event-details">
+                    <span class="event-category">Corporate</span>
+                    <h3 class="event-title">Digital Marketing Conference</h3>
+                    <div class="event-date">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>October 18-19, 2023</span>
+                    </div>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Virtual Event</span>
+                    </div>
+                    <div class="event-price">₹14900 - ₹49000</div>
+                    <div class="event-actions">
+                        <button class="details-btn">Details</button>
+                        <button class="book-btn" onclick="window.location.href = 'book_event.html';">Book Now</button>
+                    </div>
+                </div>
+            </div>
+            
+           
+        </div>
+   <!--     
+        <div class="pagination">
+            <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+    
+   -->
+
+    <!-- Include your existing modal and scripts here -->
+    <script>
+        // Filter functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons in the same group
+                const parent = btn.parentElement;
+                parent.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // Here you would typically filter the events
+                // For this example, we're just showing all
+            });
+        });
+        
+        // Pagination functionality
+        const pageBtns = document.querySelectorAll('.page-btn');
+        
+        pageBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                if(btn.querySelector('i')) return; // Skip arrow buttons
+                
+                document.querySelector('.page-btn.active').classList.remove('active');
+                btn.classList.add('active');
+                
+                // Here you would typically load the page content
+            });
+        });
+        
+        // Event card click handlers
+        document.querySelectorAll('.details-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Here you would show event details
+                alert('Event details would be shown here');
+            });
+        });
+        
+        document.querySelectorAll('.book-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Here you would initiate the booking process
+                alert('Booking process would start here');
+            });
+        });
+    </script>
+</body>
+</html>

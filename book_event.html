@@ -1,0 +1,125 @@
+<!DOC<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bond Event - Premier Event Management</title>
+	<style>
+	   .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+		header {
+            background: linear-gradient(135deg, #6e48aa, #9d50bb);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+		
+		
+		
+		
+		
+        .booking-form {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-top: 30px;
+           
+        }
+
+        .booking-form h3 {
+            margin-top: 0;
+            color: #6e48aa;
+        }
+
+        .booking-form input, 
+        .booking-form select, 
+        .booking-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .booking-form button {
+            background: #6e48aa;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+		
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #6e48aa;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 4px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 1000;
+        }
+
+		
+		</style>
+</head>
+
+<body>
+ <header>
+        <div class="logo">Bond Event</div>
+        <div class="tagline">Creating Unforgettable Experiences</div>
+    </header>
+
+   <!-- Booking Form (hidden by default) -->
+      
+<div class="book" id="booking"  >
+	  <div class="booking-form" id="booking-form">
+            <h3>Book Your Event</h3>
+            <form id="event-booking">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Email" required>
+                <input type="tel" placeholder="Phone Number" required>
+                <select required>
+                    <option value="">Select Event Type</option>
+                    <option value="corporate">Corporate</option>
+                    <option value="birthday">Birthday</option>
+                    <option value="wedding">Wedding</option>
+                    <option value="concert">Concert</option>
+                </select>
+                <input type="date" placeholder="Event Date" required>
+                <textarea placeholder="Additional Details" rows="4"></textarea>
+                <button type="submit">Submit Booking</button>
+            </form>
+            <div class="spinner" id="booking-spinner"></div>
+        </div>
+	</div>	 
+    <footer>
+        <p>&copy; 2023 Bond Event Management. All rights reserved.</p>
+        <p>Contact us: pbl.event.management69@gmail.com  | +91 9022002122</p>
+    </footer
+		
+		
+		   <!-- Notification -->
+    <div class="notification" id="notification">
+        Thank you for your booking! We'll contact you shortly.
+    </div>
+	
+
+	
+	
+</body>
+</html>
